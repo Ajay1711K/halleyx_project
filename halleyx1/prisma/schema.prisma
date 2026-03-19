@@ -1,0 +1,60 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model User {
+  id    String @id @default(cuid())
+  name  String
+  email String @unique
+  role  String @default("USER") // Values: "USER", "MANAGER", "ADMIN"
+}
+
+model Workflow {
+  id          String   @id @default(cuid())
+  name        String
+  description String?
+  definition  String   // JSON string representing nodes and edges
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  instances   WorkflowInstance[]
+}
+
+model WorkflowInstance {
+  id            String   @id @default(cuid())
+  workflowId    String
+  workflow      Workflow @relation(fields: [workflowId], references: [id])
+  status        String   @default("RUNNING") // RUNNING, COMPLETED, FAILED, PAUSED
+  currentNodeId String?  // ID of the node it is currently waiting on
+  stateData     String   // JSON string of input variables and state
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  tasks         Task[]
+  logs          ExecutionLog[]
+}
+
+model Task {
+  id             String           @id @default(cuid())
+  instanceId     String
+  instance       WorkflowInstance @relation(fields: [instanceId], references: [id])
+  assignedToRole String           // e.g "MANAGER"
+  status         String           @default("PENDING") // PENDING, APPROVED, REJECTED
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
+}
+
+model ExecutionLog {
+  id           String           @id @default(cuid())
+  instanceId   String
+  instance     WorkflowInstance @relation(fields: [instanceId], references: [id])
+  stepName     String
+  rulesChecked String?
+  decision     String
+  createdAt    DateTime         @default(now())
+}

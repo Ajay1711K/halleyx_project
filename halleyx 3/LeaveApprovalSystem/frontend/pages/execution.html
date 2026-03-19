@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submit Request - Leave Approval System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="../css/style.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="d-flex">
+    <!-- Sidebar -->
+    <div class="sidebar p-3" style="width: 250px;">
+        <h4 class="text-primary fw-bold mb-4 px-2">Leaveflow</h4>
+        <ul class="nav flex-column">
+            <li class="nav-item"><a class="nav-link" href="dashboard.html"><i class="bi bi-grid me-2"></i> Dashboard</a></li>
+            <li class="nav-item"><a class="nav-link active" href="execution.html"><i class="bi bi-play-circle me-2"></i> Submit Request</a></li>
+            <li class="nav-item admin-only d-none"><a class="nav-link" href="workflows.html"><i class="bi bi-diagram-3 me-2"></i> Workflows</a></li>
+            <li class="nav-item admin-only d-none"><a class="nav-link" href="builder.html"><i class="bi bi-tools me-2"></i> Builder</a></li>
+            <li class="nav-item"><a class="nav-link" href="logs.html"><i class="bi bi-journal-text me-2"></i> Audit Logs</a></li>
+        </ul>
+        <div class="mt-auto pt-5 px-2">
+            <hr>
+            <div class="d-flex align-items-center text-secondary small mb-3">
+                <i class="bi bi-person-circle fs-4 me-2"></i>
+                <div id="userInfo"></div>
+            </div>
+            <button class="btn btn-sm btn-outline-danger w-100" onclick="logout()">Logout</button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="flex-grow-1 bg-light p-4 overflow-auto" style="height: 100vh;">
+        <h2 class="mb-4">Submit Leave Request</h2>
+
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card-enterprise p-4">
+                    <form id="execForm">
+                        <div class="mb-3">
+                            <label class="form-label">Select Workflow</label>
+                            <select id="workflowSelect" class="form-select" required></select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Request Payload (JSON)</label>
+                            <textarea id="payloadInput" class="form-control font-monospace" rows="6" required>
+{
+  "leaveType": "Sick",
+  "leaveDays": 3,
+  "reason": "Flu"
+}</textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Submit Request</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="col-md-6">
+                <div class="card-enterprise p-4 h-100">
+                    <h5 class="mb-3">Execution Progress Tracker</h5>
+                    <div id="trackerBox" class="text-muted d-flex flex-column gap-3">
+                        <p>Submit a request to see live tracking.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="../js/api.js"></script>
+<script>
+    const user = JSON.parse(localStorage.getItem('user'));
+    if (!user) window.location.href = 'login.html';
+    
+    document.getElementById('userInfo').innerHTML = `<strong>${user.name}</strong><br><span>${user.role}</span>`;
+    if (user.role === 'Admin') document.querySelectorAll('.admin-only').forEach(e => e.classList.remove('d-none'));
+
+    function logout() {
+        localStorage.clear();
+        window.location.href = 'login.html';
+    }
+
+    async function init() {
+        const wfReq = await window.Api.get('/workflows');
+        const sel = document.getElementById('workflowSelect');
+        wfReq.data.forEach(w => {
+            sel.innerHTML += `<option value="${w._id}">${w.name}</option>`;
+        });
+    }
+
+    document.getElementById('execForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        try {
+            const wfId = document.getElementById('workflowSelect').value;
+            const payload = JSON.parse(document.getElementById('payloadInput').value);
+            
+            const btn = e.target.querySelector('button');
+            btn.innerHTML = 'Submitting...'; btn.disabled = true;
+
+            const res = await window.Api.post('/executions', { workflowId: wfId, payload });
+            
+            btn.innerHTML = 'Submit Request'; btn.disabled = false;
+            
+            // Poll for logs showing step progression
+            pollLogs(res.data._id);
+        } catch (e) {
+            alert('Submission failed: ' + e.message);
+            const btn = document.querySelector('#execForm button');
+            btn.innerHTML = 'Submit Request'; btn.disabled = false;
+        }
+    });
+
+    let pollInterval;
+    async function pollLogs(executionId) {
+        if(pollInterval) clearInterval(pollInterval);
+        const tracker = document.getElementById('trackerBox');
+        tracker.innerHTML = `<div class="spinner-border spinner-border-sm text-primary" role="status"></div> Polling tracker...`;
+
+        const render = async () => {
+            const logsReq = await window.Api.get(`/logs?executionId=${executionId}`);
+            // Logs are sorted descending
+            tracker.innerHTML = '';
+            
+            [...logsReq.data].reverse().forEach(log => {
+                const isFinal = log.action === 'Workflow Completed' || log.action === 'Workflow Stalled';
+                const color = isFinal ? (log.action.includes('Completed') ? 'success' : 'danger') : 'primary';
+                
+                tracker.innerHTML += `
+                <div class="d-flex align-items-start">
+                    <div class="bg-${color} rounded-circle mt-1 me-3" style="width: 12px; height: 12px;"></div>
+                    <div>
+                        <strong>${log.stepId?.name || 'System'}</strong>: ${log.action}
+                        <div class="small text-muted">${log.details || ''}</div>
+                    </div>
+                </div>`;
+                
+                if (isFinal) clearInterval(pollInterval);
+            });
+        };
+
+        render();
+        pollInterval = setInterval(render, 2000);
+    }
+
+    init();
+</script>
+</body>
+</html>

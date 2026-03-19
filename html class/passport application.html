@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Passport Application Form</title>
+  <style>
+  body {
+    background-color: #80a11c;
+    font-family: Arial, sans-serif;
+    padding: 30px;
+  }
+
+  h2 {
+    color: black;
+    font-weight: bold;
+    text-align: center;
+  }
+
+  form {
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    max-width: 400px;
+    margin: auto;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+  }
+
+  label {
+    font-weight: bold;
+    display: block;
+    margin-top: 10px;
+  }
+
+  input, textarea, select {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    margin-bottom: 15px;
+    border: 1px solid #666;
+    border-radius: 5px;
+    font-size: 14px;
+  }
+
+  input[type="text"] {
+    background-color: blue;
+    color: white;
+  }
+
+  input[type="number"] {
+    background-color: chocolate;
+    color: white;
+  }
+
+  input[type="date"] {
+    background-color: #aaffdd;
+    color: #333;
+  }
+
+  select {
+    background-color: #465b8b;
+    color: darkred;
+  }
+
+  input[type="tel"] {
+    background-color: goldenrod;
+    color: red;
+  }
+
+  input[type="email"], textarea {
+    background-color: #eef1ff;
+  }
+
+  input[type="file"] {
+    background-color: crimson;
+    color: white;
+  }
+
+  input[type="submit"] {
+    background-color: cyan;
+    color: black;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    padding: 10px;
+    border-radius: 5px;
+  }
+
+  input[type="submit"]:hover {
+    background-color: #00cccc;
+  }
+
+    body {
+      background-color: #e0f0ff;
+      font-family: Arial, sans-serif;
+      padding: 30px;
+    }
+
+    h2 {
+      color: #003366;
+    }
+
+    form {
+      background-color: white;
+      padding: 20px;
+      border-radius: 10px;
+      max-width: 500px;
+      margin: auto;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    label {
+      font-weight: bold;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    input[type="submit"] {
+      background-color: #003366;
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    input[type="submit"]:hover {
+      background-color: #00509e;
+    }
+  </style>
+</head>
+<body>
+  <h2>Passport Application Form</h2>
+
+  <form action="/submit_passport_form" method="post" enctype="multipart/form-data">
+    <label for="fullname">Full Name:</label>
+    <input type="text" id="fullname" name="fullname" required>
+
+    <label for="dob">Date of Birth:</label>
+    <input type="date" id="dob" name="dob" required>
+
+    <label>Gender:</label><br>
+    <input type="radio" id="male" name="gender" value="Male" required>
+    <label for="male">Male</label>
+    <input type="radio" id="female" name="gender" value="Female" required>
+    <label for="female">Female</label><br><br>
+
+    <label for="address">Address:</label>
+    <textarea id="address" name="address" rows="4" required></textarea>
+
+    <label for="phone">Phone Number:</label>
+    <input type="tel" id="phone" name="phone" required>
+
+    <label for="email">Email:</label>
+    <input type="email" id="email" name="email" required>
+
+    <label for="nationality">Nationality:</label>
+    <input type="text" id="nationality" name="nationality" value="Indian" required>
+
+    <h3>Upload Documents</h3>
+
+    <label for="aadhar">Aadhar Card (PDF or Image):</label>
+    <input type="file" id="aadhar" name="aadhar" accept=".pdf,image/*" required>
+
+    <label for="birth_certificate">Birth Certificate (PDF or Image):</label>
+    <input type="file" id="birth_certificate" name="birth_certificate" accept=".pdf,image/*" required>
+
+    <label for="photo">Passport Size Photo (JPEG/PNG):</label>
+    <input type="file" id="photo" name="photo" accept="image/jpeg,image/png" required>
+
+    <input type="submit" value="Submit Application">
+  </form>
+
+</body>
+</html> 

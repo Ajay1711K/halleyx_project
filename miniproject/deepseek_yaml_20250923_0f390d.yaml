@@ -1,0 +1,20 @@
+dependencies:
+  flutter:
+    sdk: flutter
+  camera: ^0.10.5
+  provider: ^6.0.5
+  lottie: ^2.3.1
+  syncfusion_flutter_charts: ^22.1.16
+  flutter_animated_button: ^2.0.0
+  google_ml_kit: ^0.16.0
+  camera_ml_vision: ^0.1.0
+  firebase_core: ^2.15.1
+  firebase_auth: ^4.7.3
+  cloud_firestore: ^4.9.1
+  shared_preferences: ^2.2.2
+  permission_handler: ^11.3.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^2.0.0

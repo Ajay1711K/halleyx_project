@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sky Scraper</title>
+
+  <style>
+ 
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f4f4f4;
+      color: #333;
+    }
+
+    nav#navi {
+      background-color: #2c3e50;
+      color: white;
+      padding: 15px 0;
+      text-align: center;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .nav-links a {
+      margin: 0 15px;
+      color: #ecf0f1;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover {
+      color: #f39c12;
+    }
+
+    /* Product Cards */
+    .cards {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 40px;
+      padding: 40px 20px;
+      background-color: #fff;
+    }
+
+    .cards h1 {
+      width: 100%;
+      text-align: center;
+      font-size: 26px;
+      color: #2c3e50;
+      margin-bottom: 10px;
+    }
+
+    .cards img {
+      width: 200px;
+      height: auto;
+      border-radius: 8px;
+      box-shadow: 0 0 8px rgba(0,0,0,0.1);
+      margin: 10px 0;
+    }
+
+    .cards h2 {
+      font-size: 18px;
+      color: #e67e22;
+      margin: 10px 0;
+    }
+
+    .cards button {
+      background-color: #2980b9;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      font-size: 15px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .cards button:hover {
+      background-color: #1f6392;
+    }
+
+    /* Footer */
+    footer {
+      background-color: #0e0c0c;
+      color: #e0eef1;
+      text-align: center;
+      padding: 20px;
+      font-size: 14px;
+      margin-top: 50px;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .cards {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .cards h1 {
+        font-size: 22px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <form action="Add to cart.html" method="get">
+    <nav id="navi">
+      <div class="logo">Sky Scraper Services</div>
+      <div class="nav-links">
+        <a href="web.html">Home</a>
+        <a href="product.html">Products</a>
+        <a href="contact.html">Contacts</a>
+      </div>
+    </nav>
+
+    <div class="cards">
+      <div>
+        <h1>High Top</h1>
+        <img src="image.png" alt="High Top Shoe">
+        <h2>Price: 8000$</h2>
+        <button type="submit">Add To Cart</button>
+      </div>
+
+      <div>
+        <h1>Wrestling Shoe</h1>
+        <img src="sh2.jpg" alt="Wrestling Shoe">
+        <h2>Price: 6000$</h2>
+        <button type="submit">Add To Cart</button>
+      </div>
+
+      <div>
+        <h1>Sneakers</h1>
+        <img src="sh3.jpg" alt="Sneakers">
+        <h2>Price: 5000$</h2>
+        <button type="submit">Add To Cart</button>
+      </div>
+
+      <div>
+        <h1>Monk Shoe</h1>
+        <img src="sh4.jpg" alt="Monk Shoe" style="height: 180px;">
+        <h2>Price: 4000$</h2>
+        <button type="submit">Add To Cart</button>
+      </div>
+    </div>
+  </form>
+
+  <footer>
+    <p>&copy; 2005 Sky Scraper Services. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,6 @@
+body { background-color: #f4f6f9; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+.navbar { box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+.card { border-radius: 8px; border: none; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+.status-badge.pending { background-color: #ffc107; color: #000; }
+.status-badge.approved { background-color: #198754; color: #fff; }
+.status-badge.rejected { background-color: #dc3545; color: #fff; }
